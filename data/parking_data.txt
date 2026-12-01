@@ -1,0 +1,6 @@
+SlotNumber,Floor,Zone,Status
+101,1,A,Occupied
+102,1,A,Available
+103,1,B,Occupied
+104,2,A,Available
+105,2,B,Occupied
