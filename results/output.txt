@@ -1,0 +1,5 @@
+ParkSmart - Smart Mall Parking Occupancy System
+
+Project Status: Initial Setup
+
+Execution results will be added after implementation.
