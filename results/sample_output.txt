@@ -1,0 +1,13 @@
+===== PARKSMART REPORT =====
+Total Floors: 3
+Total Wings: 2
+Total Zones: 12
+Total Parking Slots: 36
+Occupied Slots: 20
+Available Slots: 16
+Occupancy Percentage: 55.55555555555556%
+
+===== COMPLEXITY ANALYSIS =====
+Naive Approach: O(n * g)
+Optimised Approach: O(n)
+Space Complexity: O(g)
