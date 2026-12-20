@@ -1,63 +1,72 @@
-ParkSmart – Smart Mall Parking Occupancy System
+# ParkSmart – Smart Mall Parking System
 
-Course: Data Structures and Algorithms – 1 (26SC1203E)
+ParkSmart is a Java console application for a sample mall parking layout. It uses simple parking operations to demonstrate the Data Structures and Algorithms concepts covered in DSA-1.
 
-Academic Year: 2026–2027
+## Versions
 
-Semester: Term-II
+- **V1:** The original program counted occupied and available slots from a hard-coded four-dimensional array.
+- **V2:** The program reads the same parking data from CSV and adds examples of recursion, a difference array, binary search, Merge Sort, Quick Sort and a FIFO queue.
 
-Branch: CSE
+The original work is preserved in the `v1.0-preserved` branch. V2 is being developed separately in `v2-development`.
 
-Section: S3
+## Features
 
-Team Number: T16
+1. Overall and floor-wise parking occupancy.
+2. Recursive occupied-slot count.
+3. Hourly occupancy example using a Difference Array.
+4. Slot search and booking using Binary Search.
+5. Slot organisation using Merge Sort and Quick Sort.
+6. Exit-gate processing using a FIFO Queue.
+7. Release an occupied slot.
+8. A short complexity summary.
 
-Team Members
-S.No	University ID	Name	Branch
-1	2620030176	Pushkal Sushanth	CSE
-2	2620030009	Aaryan Dash	  CSE
+## Dataset
 
-Supervisor's Name: Dr. Madhavi Karumudi
+The application reads `data/parking_slots.csv`, the same 36-slot dataset from V1:
 
-Abstract
+- 3 floors
+- 2 wings per floor
+- 2 zones per wing
+- 3 slots per zone
+- 36 slots in total
+- Initial state: 20 occupied and 16 available
 
-ParkSmart is a smart mall parking occupancy system designed to make vehicle tracking, slot allocation, occupancy monitoring, and exit gate operations faster and more efficient. The project applies six core Data Structures and Algorithms concepts to manage parking operations effectively. Algorithmic Thinking and Complexity Analysis are used to evaluate operational efficiency. Recursion calculates total occupied parking slots across multiple floors and zones. Difference Arrays track hourly parking occupancy using vehicle entry and exit records. Binary Search enables fast identification and allocation of available parking slots. Merge Sort and Quick Sort organise parking records based on slot numbers, floors, and availability. Finally, FIFO Queue manages vehicles waiting at mall exit gates and calculates their waiting times. Together, these concepts aim to improve parking management, optimise operations, and provide an organised parking experience.
+The hourly report creates clearly labelled sample session hours for occupied slots. The CSV stores only current slot status; it does not contain actual entry and exit times. These generated hours are only for demonstrating the Difference Array.
 
-Features and DSA Concepts
-Parking Occupancy Analysis – Algorithmic Thinking and Complexity Analysis.
-Recursive Parking Zone Occupancy Calculation – Recursion.
-Hourly Active Parking Tracking – Difference Array.
-Fast Parking Slot Search and Allocation – Binary Search.
-Parking Slot Sorting and Organisation – Merge Sort and Quick Sort.
-Exit-Gate Queue and Waiting-Time Management – FIFO Queue.
-Project Structure
-text
-ParkSmart/
-│
-├── README.md
-├── src/
-├── docs/
-├── data/
-├── results/
-└── reports/
+## Requirements
 
-Execution:
+- Java JDK 8 or later
+- No external libraries
 
-Clone the repository.
-Navigate to the project directory.
-Compile the Java source files.
-Run the program.
+## Run the program
 
-Execution commands will be updated after source code implementation.
+Run these commands from the project folder:
 
-Current Phase Status
+```bash
+javac src/ParkSmart.java
+java -cp src ParkSmart
+```
 
-Current Phase: Initial Project Setup
+Keep the `data` folder in the project folder so the program can read the CSV.
 
-Project title finalised
-Abstract prepared
-GitHub repository setup
-Folder structure creation
-Source code implementation
-Testing and results
-Final report preparation
+## DSA concepts
+
+| Concept | Use in ParkSmart | Complexity |
+|---|---|---|
+| Algorithmic thinking | Count all occupied slots in one pass | O(n) time, O(1) extra space |
+| Recursion | Count occupied slots recursively | O(n) time, O(n) call stack |
+| Difference Array | Calculate sample hourly occupancy | O(n + h) time, O(h) space |
+| Binary Search | Find a slot by ID | O(log n) time |
+| Merge Sort | Sort slots by ID | O(n log n) time |
+| Quick Sort | Sort by availability, then ID | O(n log n) average time |
+| FIFO Queue | Process vehicles in arrival order | O(1) per add/remove |
+
+Here, n is the number of slots and h is the number of hourly positions (24).
+
+## Current limitations
+
+- This is a small fixed sample dataset, not a live mall feed.
+- Booking and release changes last only until the program exits; the CSV is not rewritten.
+- Exit-gate vehicle numbers are sample values.
+- Hourly session times are generated examples, not real parking history.
+- The project is a DSA learning application, not a production parking system.
