@@ -3,7 +3,6 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Queue;
@@ -263,11 +262,16 @@ public class ParkSmart {
 
         System.out.println("\n------ EXIT GATE QUEUE (FIFO) ------");
         int position = 1;
+        int waitingMinutes = 0;
         while (!queue.isEmpty()) {
-            System.out.println(position + ". Processed " + queue.remove());
+            String vehicle = queue.remove();
+            System.out.println(position + ". " + vehicle
+                    + " | estimated wait: " + waitingMinutes + " minutes");
+            waitingMinutes += 2; // Sample service time for this queue demonstration.
             position++;
         }
         System.out.println("Queue is empty.");
+        System.out.println("Waiting times use a sample 2-minute service time per vehicle.");
     }
 
     private void releaseSlot() {
