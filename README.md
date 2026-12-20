@@ -1,63 +1,64 @@
-ParkSmart – Smart Mall Parking Occupancy System
+# ParkSmart – Smart Mall Parking Occupancy System
 
-Course: Data Structures and Algorithms – 1 (26SC1203E)
+**Course:** Data Structures and Algorithms – 1 (26SC1203E)  
+**Academic Year:** 2026–2027  
+**Semester:** Term-II  
+**Branch:** CSE  
+**Section:** S3  
+**Team:** T16  
+**Supervisor:** Dr. Madhavi Karumudi
 
-Academic Year: 2026–2027
+## Team Members
 
-Semester: Term-II
+| S.No. | University ID | Name | Branch |
+|---|---|---|---|
+| 1 | 2620030176 | Pushkal Sushanth | CSE |
+| 2 | 2620030009 | Aaryan Dash | CSE |
 
-Branch: CSE
+## Project versions
 
-Section: S3
+The repository keeps the latest working version at the root. Complete snapshots of each completed version are stored in their own folders.
 
-Team Number: T16
+| Version | Feature | Status |
+|---|---|---|
+| V1 | Parking Occupancy Analysis – Algorithmic Thinking and Complexity Analysis | Completed |
+| V2 | Recursive Parking Zone Occupancy Calculation – Recursion | Current |
+| V3 | Hourly Active Parking Tracking – Difference Array | Planned |
+| V4 | Fast Parking Slot Search and Allocation – Binary Search | Planned |
+| V5 | Parking Slot Sorting and Organisation – Merge Sort and Quick Sort | Planned |
+| V6 | Exit-Gate Queue and Waiting-Time Management – FIFO Queue | Planned |
 
-Team Members
-S.No	University ID	Name	Branch
-1	2620030176	Pushkal Sushanth	CSE
-2	2620030009	Aaryan Dash	  CSE
+Only the concept assigned to a version is implemented in that version. The remaining concepts are reserved for their respective versions.
 
-Supervisor's Name: Dr. Madhavi Karumudi
+## Current version: V2
 
-Abstract
+V2 focuses only on recursive occupancy calculation. It processes parking slots, zones, wings and floors through recursive calls and base cases. The result is checked against the V1 total of 20 occupied slots.
 
-ParkSmart is a smart mall parking occupancy system designed to make vehicle tracking, slot allocation, occupancy monitoring, and exit gate operations faster and more efficient. The project applies six core Data Structures and Algorithms concepts to manage parking operations effectively. Algorithmic Thinking and Complexity Analysis are used to evaluate operational efficiency. Recursion calculates total occupied parking slots across multiple floors and zones. Difference Arrays track hourly parking occupancy using vehicle entry and exit records. Binary Search enables fast identification and allocation of available parking slots. Merge Sort and Quick Sort organise parking records based on slot numbers, floors, and availability. Finally, FIFO Queue manages vehicles waiting at mall exit gates and calculates their waiting times. Together, these concepts aim to improve parking management, optimise operations, and provide an organised parking experience.
+The original dataset is retained: 3 floors, 2 wings per floor, 2 zones per wing and 3 slots per zone (36 slots total).
 
-Features and DSA Concepts
-Parking Occupancy Analysis – Algorithmic Thinking and Complexity Analysis.
-Recursive Parking Zone Occupancy Calculation – Recursion.
-Hourly Active Parking Tracking – Difference Array.
-Fast Parking Slot Search and Allocation – Binary Search.
-Parking Slot Sorting and Organisation – Merge Sort and Quick Sort.
-Exit-Gate Queue and Waiting-Time Management – FIFO Queue.
-Project Structure
-text
+## Repository layout
+
+```
 ParkSmart/
-│
-├── README.md
-├── src/
-├── docs/
-├── data/
-├── results/
-└── reports/
+├── V1/                 # Complete V1 snapshot
+├── V2/                 # Complete V2 snapshot
+├── src/                # Active source code (latest version)
+├── data/               # Shared parking dataset
+├── docs/               # Active version documentation
+├── reports/            # Active version reports
+├── results/            # Active version test plans/results
+└── README.md
+```
 
-Execution:
+The root-level project is the latest version. The V1 and V2 folders preserve the complete files for those versions.
 
-Clone the repository.
-Navigate to the project directory.
-Compile the Java source files.
-Run the program.
+## Run the current version
 
-Execution commands will be updated after source code implementation.
+Run these commands from the project folder:
 
-Current Phase Status
+```bash
+javac src/ParkSmart.java
+java -cp src ParkSmart
+```
 
-Current Phase: Initial Project Setup
-
-Project title finalised
-Abstract prepared
-GitHub repository setup
-Folder structure creation
-Source code implementation
-Testing and results
-Final report preparation
+The program reads the existing `data/parking_slots.csv` file. It does not modify the dataset.
