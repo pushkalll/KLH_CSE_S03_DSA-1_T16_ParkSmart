@@ -5,40 +5,38 @@
 | Course | Data Structures and Algorithms – 1 (26SC1203E) |
 | Section / Team | S3 / T16 |
 | Team members | Pushkal Sushanth and Aaryan Dash |
-| Version | 2 – DSA feature expansion |
+| Version | 2 – Recursive Parking Zone Occupancy Calculation |
 | Status | Development branch |
 
 ## 1. Objective
 
-Build on the V1 parking occupancy counter and demonstrate the DSA concepts from the project abstract using the original 3-floor, 36-slot dataset.
+Implement the second feature from the project abstract: use recursion to calculate occupied parking slots across zones, wings and floors. V1 remains the completed version for the first feature, Parking Occupancy Analysis.
 
-## 2. Features in V2
+## 2. Work completed in the V2 implementation
 
-| Feature | Implementation |
+| Item | Implementation |
 |---|---|
-| Occupancy analysis | One-pass count and floor-wise report |
-| Recursion | Recursive occupied-slot count |
-| Difference Array | Hourly sample occupancy using generated example sessions |
-| Binary Search | Search for a slot by ID |
-| Merge Sort | Sort slots by ID |
-| Quick Sort | Sort by availability and slot ID |
-| FIFO Queue | Process sample vehicles in arrival order |
+| Existing dataset | Retained 3 floors and 36 parking slots |
+| CSV loading | Loads the existing parking records into a four-dimensional array |
+| Slot-level recursion | Counts occupied slots in each zone |
+| Zone-level recursion | Combines zone counts within each wing |
+| Wing-level recursion | Combines wing counts within each floor |
+| Floor-level recursion | Combines floor counts for the mall |
+| Base cases | Stop each recursive method after its elements are processed |
+| Result check | Compares the mall total with V1's 20 occupied slots |
 
-## 3. Dataset
+## 3. V2 scope
 
-V2 continues to use `data/parking_slots.csv`, which contains the original 36 slots. The initial state is 20 occupied and 16 available.
+Only recursion is implemented as the new DSA concept in this version. Difference Array, Binary Search, Merge Sort, Quick Sort and FIFO Queue remain planned for later versions.
 
-## 4. Testing
+## 4. Expected dataset result
 
-The manual test checklist is in `docs/V2_IMPLEMENTATION.md`. Record actual test results and attach terminal screenshots after running the application locally. Do not mark tests as passed until they have been run.
+The original dataset contains 36 slots: 20 occupied and 16 available. The expected occupied count by floor is 6, 7 and 7 respectively. These values should be confirmed by running the program.
 
-## 5. Limitations
+## 5. Testing
 
-- Hourly session hours are generated sample values because the original CSV has no timestamps.
-- Booking and release changes are not saved after the program exits.
-- The exit queue uses sample vehicle numbers.
-- This is a classroom DSA demonstration, not a live parking deployment.
+The test plan is available in `results/V2_TEST_PLAN.md`. Actual test results and terminal screenshots must be added after the team runs the program locally. Tests are not marked as passed in this report.
 
 ## 6. Team reflection
 
-Add a short paragraph in your own words about what the team learned while implementing and testing the algorithms. Mention any bugs found and how they were fixed.
+Add a short paragraph in your own words after implementation and testing. Explain how the base cases and recursive calls combine the counts from slots to zones, wings and floors, and note any issues found during testing.
