@@ -1,39 +1,40 @@
-# results/ – Version 1 Results
+# ParkSmart V2 – Test Results and Verification
 
-| File | Content |
-|---|---|
-| `sample_output.txt` | Exact console output of `java -cp src ParkSmart` |
+This folder documents the V2 recursive occupancy test plan and the expected values from the existing dataset. No test is marked as passed until the program has been run and the observed result recorded.
 
-## Output explained
-| Line in output | Value | How it is obtained |
-|---|---|---|
-| Total Floors | 3 | `floors` variable |
-| Total Wings | 2 | `wings` variable (per floor) |
-| Total Zones | 12 | floors × wings × zones = 3 × 2 × 2 |
-| Total Parking Slots | 36 | occupied + available |
-| Occupied Slots | **20** | count of 1s in the array |
-| Available Slots | **16** | count of 0s in the array |
-| Occupancy Percentage | 55.56 % (printed as 55.55555555555556 %) | 20 × 100 / 36 |
+## 1. Expected dataset totals
 
-## Verification by hand
+| Measure | Expected value |
+|---|---:|
+| Floors | 3 |
+| Wings per floor | 2 |
+| Zones per wing | 2 |
+| Slots per zone | 3 |
+| Total slots | 36 |
+| Occupied slots | 20 |
+| Available slots | 16 |
+| Occupancy | 55.56% |
+
+## 2. Expected floor breakdown
+
 | Floor | Occupied | Available |
 |---|---:|---:|
 | 0 | 6 | 6 |
 | 1 | 7 | 5 |
 | 2 | 7 | 5 |
-| **Mall** | **20** | **16** |
+| **Total** | **20** | **16** |
 
-The program output matches the hand count.
+## 3. Test plan
 
-## Complexity summary
-| Approach | Time | Space |
-|---|---|---|
-| Naive (analysis only) | O(n · g) | O(g) |
-| Optimised (implemented) | O(n) | O(g) |
+See `V2_TEST_PLAN.md` for the test cases covering CSV loading, recursive report generation, floor totals, comparison with V1, invalid menu input and program exit.
 
-For n = 36 and g = 12: naive ≈ 432 slot checks, optimised = 36 slot checks.
+## 4. Run instructions
 
-## Notes
-- The program is deterministic (fixed data), so the output is always the same.
-- The 16-digit percentage is the default `double` printing; it can be rounded with `String.format("%.2f", ...)` if a cleaner output is wanted.
-- Version 1 does not measure running time in milliseconds; the complexity results are analytical.
+Run from the repository root:
+
+```bash
+javac src/ParkSmart.java
+java -cp src ParkSmart
+```
+
+Record actual outcomes only after executing the tests. Add a genuine terminal screenshot if evidence is required. Do not treat the expected values in this file as proof that the program has been executed successfully.

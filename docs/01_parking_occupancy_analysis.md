@@ -1,66 +1,70 @@
-# Feature 1 – Parking Occupancy Analysis
-**Concept:** Algorithmic Thinking & Complexity Analysis (Time and Space, Big-O)
-**Version:** 1 | **Source file:** `src/ParkSmart.java`
+# ParkSmart V2 – Recursive Parking Zone Occupancy Calculation
 
-## 1. Problem statement
-The mall has floors; each floor has wings; each wing has zones; each zone has parking slots.
-The system must calculate the total number of **occupied** and **available** slots across all floors, wings and zones, and analyse how efficient the calculation is as the number of slots (and vehicles) grows.
+**DSA concept:** Recursion  
+**Source file:** `src/ParkSmart.java`  
+**Dataset:** `data/parking_slots.csv`
 
-## 2. Input and output
-| | Description |
+## 1. Objective
+
+V2 calculates parking occupancy through recursive calls across the mall hierarchy: slots, zones, wings and floors. It retains the V1 dataset and checks the recursive total against the established V1 occupancy count.
+
+## 2. Dataset structure
+
+The CSV contains 36 parking records arranged as:
+
+- 3 floors
+- 2 wings per floor
+- 2 zones per wing
+- 3 slots per zone
+
+Each slot is represented by 1 (occupied) or 0 (available) after the CSV is loaded into `int[][][][] parking`.
+
+## 3. Recursive calculation
+
+The program uses four methods:
+
+| Method | Responsibility |
 |---|---|
-| Input | `int[][][][] parking` – `parking[floor][wing][zone][slot]`, where 0 = Available and 1 = Occupied. Layout: 3 floors × 2 wings × 2 zones × 3 slots = 36 slots |
-| Output | Number of floors, wings and zones, total slots, occupied slots, available slots and occupancy percentage, followed by the complexity summary |
+| `countSlots()` | Counts occupied slots in one zone |
+| `countZones()` | Adds zone counts within one wing |
+| `countWings()` | Adds wing counts within one floor |
+| `countFloors()` | Adds floor counts for the mall |
 
-## 3. Algorithmic thinking
-Let **n** = total number of slots and **g** = number of zones.
+Each method stops when its index reaches the length of the current array. This is the base case. Otherwise, it adds the current level's count to the result of the next recursive call.
 
-### Approach used in the code – Optimised (single pass)
-Visit every slot exactly once and update two counters.
-```
-occupied = 0, available = 0
-for each floor f:
-    for each wing w:
-        for each zone z:
-            for each slot in parking[f][w][z]:
-                if slot == 1: occupied++
-                else:         available++
-```
-The four nested loops together touch each slot one time, so the work is proportional to n. Only two counters (plus loop variables) are stored.
+The display methods also use recursion to print floor, wing and zone details.
 
-### Approach it is compared with – Naive (analysis only)
-A naive solution would take one zone at a time and scan the **whole mall** again to find that zone's slots:
-```
-for each zone (g zones):
-    scan all n slots, count those that belong to this zone
-```
-Every zone triggers a full scan of all slots, so the work is n × g. The naive method is **not implemented** in Version 1; it is analysed on paper to show why the single pass is better.
+## 4. Complexity
 
-## 4. Complexity analysis
-| Approach | Time | Space | Reason |
-|---|---|---|---|
-| Naive | O(n · g) | O(g) | one full scan of n slots for each of g zones |
-| Optimised (implemented) | **O(n)** | **O(g)** (O(1) for the two overall counters) | each slot is visited once |
+Let n be the total number of parking slots.
 
-Example with the sample data (n = 36, g = 12): the naive method would examine about 36 × 12 = 432 slot checks; the single pass examines 36.
+- **Time complexity:** O(n), because each slot is counted once.
+- **Auxiliary space:** O(n) in the general case for recursive call-stack usage. The actual maximum depth is bounded by the fixed hierarchy and three slots per zone.
 
-### Effect of more vehicles
-Every slot is checked whether it holds a vehicle or not, so running time depends on the **number of slots**, not on how many vehicles are parked. Adding vehicles to a fixed-size mall does not make the single pass slower; making the mall bigger does, and it grows linearly.
+## 5. Expected result from the existing dataset
 
-### Identifying the inefficient operation
-The repeated full scan per zone is the inefficient operation. It is removed by counting all zones in the same single pass.
+| Floor | Occupied | Available |
+|---|---:|---:|
+| 0 | 6 | 6 |
+| 1 | 7 | 5 |
+| 2 | 7 | 5 |
+| **Mall total** | **20** | **16** |
 
-## 5. Verification
-Hand count of the data (see `data/README.md`): Floor 0 has 6 occupied, Floor 1 has 7, Floor 2 has 7 → 20 occupied, 16 available, 36 total (55.56 %). The program prints exactly these values (`results/sample_output.txt`).
+Total slots: 36. Expected occupancy: 55.56%.
 
-## 6. Limitations (Version 1)
-- Data is hard-coded in the program; there is no file input or live feed.
-- Only mall-wide totals are printed (no per-floor or per-zone report).
-- The naive method and timing measurements are not implemented, so the complexity comparison is theoretical.
-- Recursion (Feature 2) is not used here; it will replace the nested loops in Version 2.
+These are expected values from the dataset; confirm them by running the program.
 
-## 7. How to run
-```
+## 6. Run
+
+From the repository root:
+
+```bash
 javac src/ParkSmart.java
 java -cp src ParkSmart
 ```
+
+Choose option 1 to generate the recursive occupancy report or option 0 to exit.
+
+## 7. Scope
+
+V2 implements recursion only. Difference Array, Binary Search, Merge Sort, Quick Sort and FIFO Queue are planned for V3–V6 and are not part of this implementation.

@@ -1,69 +1,77 @@
-# ParkSmart – Version 1 Progress Report
+# ParkSmart – Version 2 Project Report
 
-| | |
+| Item | Details |
 |---|---|
-| **Course** | Data Structures and Algorithms – 1 (26SC1203E), A.Y. 2026–2027, Term-II |
-| **Section / Team** | S3 / T21 |
-| **Team members** | Pushkal Sushanth (2620030176), Aaryan Dash (2620030009) – CSE |
-| **Supervisor** | Dr. Madhavi Karumudi |
-| **Version** | 1 – Feature 1: Parking Occupancy Analysis |
-| **Date** | [DD-MM-YYYY] |
-| **Commit** | [short hash of the Version 1 commit] |
+| Course | Data Structures and Algorithms – 1 (26SC1203E) |
+| Academic year / term | 2026–2027 / Term-II |
+| Section / Team | S3 / T16 |
+| Team members | Pushkal Sushanth and Aaryan Dash |
+| Supervisor | Dr. Madhavi Karumudi |
+| Version | V2 – Recursive Parking Zone Occupancy Calculation |
+| DSA concept | Recursion |
 
-## 1. Objective of this version
-Implement the first abstract feature: calculate the total occupied and available parking slots across floors, wings and zones, and analyse the efficiency of the operation using time and space complexity (Big-O).
+## 1. Objective
 
-## 2. Work completed
-| Item | Status |
-|---|---|
-| Java program `src/ParkSmart.java` | Done |
-| Mall layout as `parking[floor][wing][zone][slot]` (3 × 2 × 2 × 3 = 36 slots) | Done |
-| Single-pass counting of occupied and available slots | Done |
-| Report: floors, wings, zones, total / occupied / available slots, occupancy % | Done |
-| Complexity analysis: naive O(n·g) vs optimised O(n), space O(g) | Done (analytical) |
-| Documentation (`docs/`), data description (`data/`), results (`results/`) | Done |
+V2 implements recursive calculation of occupied parking slots across the mall's floors, wings and zones. It builds on the existing V1 dataset and compares the recursive mall total with the V1 occupancy count.
 
-## 3. Implementation summary
-- The layout is a four-level array; 0 means available and 1 means occupied.
-- Four nested loops visit every slot **once** and increase either the `occupied` or the `available` counter.
-- The program prints the report and the complexity summary.
+## 2. Dataset
 
-## 4. Results
-| Measure | Value |
-|---|---|
-| Floors / Wings per floor / Zones in total | 3 / 2 / 12 |
+The program reads `data/parking_slots.csv` and loads 36 parking records into a four-dimensional array.
+
+- 3 floors
+- 2 wings per floor
+- 2 zones per wing
+- 3 slots per zone
+- 1 represents occupied; 0 represents available
+
+## 3. Implementation
+
+The implementation in `src/ParkSmart.java` uses recursive methods at each level of the hierarchy:
+
+- `countSlots()` counts occupied slots in a zone.
+- `countZones()` combines zone totals within a wing.
+- `countWings()` combines wing totals within a floor.
+- `countFloors()` combines floor totals for the mall.
+
+Each method has a base case that returns zero after all elements at its level have been processed. The program also recursively displays floor, wing and zone occupancy.
+
+## 4. Expected results
+
+| Measure | Expected value |
+|---|---:|
 | Total slots | 36 |
-| Occupied | 20 |
-| Available | 16 |
-| Occupancy | 55.56 % |
+| Occupied slots | 20 |
+| Available slots | 16 |
+| Occupancy | 55.56% |
 
-The values match a hand count of the data (Floor 0: 6, Floor 1: 7, Floor 2: 7 occupied). Full output: `results/sample_output.txt`.
+Expected occupied counts by floor are 6, 7 and 7. These values are derived from the existing dataset and must be confirmed by running the program.
 
-## 5. Complexity summary
-| Approach | Time | Space |
-|---|---|---|
-| Naive – rescan all slots for every zone | O(n · g) | O(g) |
-| Optimised – one pass (implemented) | O(n) | O(g) |
+## 5. Complexity analysis
 
-With n = 36 and g = 12, the naive approach would need about 432 checks and the optimised one needs 36. Running time depends on the number of slots, not on the number of parked vehicles.
+Let n be the total number of parking slots.
+
+- **Time:** O(n), as each slot is counted once.
+- **Auxiliary space:** O(n) in the general case due to recursive call-stack usage; actual depth is bounded by the fixed data hierarchy.
 
 ## 6. Testing
-| Test | Result |
-|---|---|
-| Program compiles and runs | Passed |
-| Occupied + available = total slots (20 + 16 = 36) | Passed |
-| Output equals hand count from the data table | Passed |
 
-## 7. Limitations
-- Data is hard-coded; no file input.
-- Only mall-wide totals are printed.
-- Naive method and millisecond timing are not implemented, so the comparison is theoretical.
+The test cases and expected outcomes are documented in `results/V2_TEST_PLAN.md`. Actual outcomes have not been claimed as passed here. Run the tests and record the observed results before submission.
 
-## 8. Challenges and learnings
-- [Team: write 2–3 lines in your own words, e.g. fixing the 4-level array declaration `int[][][][]`, and understanding why one pass is O(n) while a scan per zone is O(n·g).]
+## 7. Run instructions
 
-## 9. Next version (Version 2)
-Feature 2 – Recursive Parking Zone Occupancy Calculation (Recursion): process floors, wings and zones with base cases and recursive calls and combine their occupancy counts. The result will be checked against the Version 1 total of 20 occupied slots.
+From the repository root:
 
-## 10. Screenshot to attach
-Terminal screenshot of the program output (matches `results/sample_output.txt`).
+```bash
+javac src/ParkSmart.java
+java -cp src ParkSmart
+```
+
+Select option 1 to generate the report and option 0 to exit.
+
+## 8. Reflection and evidence
+
+After running the program, the team should add a brief reflection in its own words about the recursive base cases, how counts are combined across levels, and any issues found during testing. Attach an authentic terminal screenshot of the actual run if required for submission.
+
+## 9. Future scope
+
+V2 is limited to recursion. The remaining planned features are V3 (Difference Array), V4 (Binary Search), V5 (Merge Sort and Quick Sort), and V6 (FIFO Queue).
